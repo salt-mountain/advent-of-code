@@ -5,12 +5,12 @@ const intLines: number[] = lines.map(Number);
 const numCommonIdentifiers = 3;
 
 function topKCommonIdentifiers(nums: number[], x: number, order: "ascending" | "descending" = "descending"): number[] {
-    if (x <=0 || nums.length === 0) return [];
+    if (x <= 0 || nums.length === 0) return [];
 
     // Count Frequencies using a Map
     const counts = new Map<number, number>();
     for (const num of nums) {
-        counts.set(num, (counts.get(num) ?? 0) +1);
+        counts.set(num, (counts.get(num) ?? 0) + 1);
     }
 
     // Sort entries by frequency, and desired direction, and take the top X
