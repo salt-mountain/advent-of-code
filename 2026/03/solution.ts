@@ -24,7 +24,7 @@ function part1(): number {
             const limit = Math.min(rowsCount - r - 1, columnsCount - c - 1);
 
             for (let s = 1; s <= limit; s++) {
-                if (grid[r]![c + s] === TREE && grid[r + s]![c + s] === TREE && grid[r + s]![c] === TREE) {
+                if (isTree(c + s, r) && isTree(c + s, r + s) && isTree(c, r + s)) {
                     squareCounter += 1;
                 }
             }
